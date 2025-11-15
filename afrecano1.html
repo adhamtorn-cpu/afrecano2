@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Caffe Menu</title>
+<style>
+body { font-family: Arial, sans-serif; margin:0; padding:0; background:#f5f5f5; direction:rtl; }
+header { display:flex; align-items:center; justify-content:space-between; background:#fff; padding:10px 20px; box-shadow:0 2px 5px rgba(0,0,0,0.1); }
+header .logo-title { display:flex; align-items:center; }
+header img { height:60px; margin-left:15px; }
+header h1 { font-size:24px; margin:0; }
+.back-btn { cursor:pointer; color:#fff; background-color:#e74c3c; padding:5px 12px; border-radius:5px; font-weight:bold; text-decoration:none; }
+
+.menu-sections { display:flex; flex-wrap:wrap; justify-content:center; margin:20px; gap:20px; }
+.section-card { background:#fff; width:200px; height:200px; display:flex; flex-direction:column; align-items:center; justify-content:center; border-radius:10px; box-shadow:0 3px 8px rgba(0,0,0,0.15); cursor:pointer; transition: transform 0.2s, box-shadow 0.2s; }
+.section-card:hover { transform:scale(1.05); box-shadow:0 5px 15px rgba(0,0,0,0.3); }
+.section-card img { width:80px; height:80px; object-fit:cover; border-radius:10px; }
+.section-card span { margin-top:10px; font-size:18px; font-weight:bold; }
+
+.products-container { display:flex; flex-wrap:wrap; justify-content:center; gap:20px; margin:20px; }
+.product-card { background:#fff; width:200px; border-radius:10px; box-shadow:0 3px 8px rgba(0,0,0,0.15); overflow:hidden; position:relative; }
+.product-card img { width:100%; height:120px; object-fit:cover; }
+.product-info { padding:10px; }
+.product-info h3 { margin:0; font-size:18px; }
+.product-info p.price { color:green; font-weight:bold; margin:5px 0; }
+.ingredients { cursor:pointer; color:white; background-color:#3498db; padding:5px 10px; border-radius:5px; margin-top:5px; text-align:center; user-select:none; }
+.ingredients-list { max-height:0; overflow:hidden; transition:max-height 0.5s ease; font-size:14px; line-height:1.4; padding-left:5px; }
+.ingredients-list.show { max-height:300px; }
+</style>
+</head>
+<body>
+
+<header>
+    <div class="logo-title">
+        <img src="https://via.placeholder.com/60x60.png?text=Logo" alt="Logo">
+        <h1>Caffe Menu</h1>
+    </div>
+</header>
+
+<div class="menu-sections" id="main-page">
+
+    <div class="section-card" data-section="shisha">
+        <img src="https://via.placeholder.com/80.png?text=Shisha">
+        <span>ركن الشيش</span>
+    </div>
+
+    <div class="section-card" data-section="juices">
+        <img src="https://via.placeholder.com/80.png?text=Juices">
+        <span>ركن العصاير</span>
+    </div>
+
+    <div class="section-card" data-section="cold">
+        <img src="https://via.placeholder.com/80.png?text=Cold">
+        <span>ركن الحاجات الساقعة</span>
+    </div>
+
+    <div class="section-card" data-section="hot">
+        <img src="https://via.placeholder.com/80.png?text=Hot">
+        <span>ركن السخن</span>
+    </div>
+
+    <div class="section-card" data-section="egyptian">
+        <img src="https://via.placeholder.com/80.png?text=Egyptian">
+        <span>ركن شرقي</span>
+    </div>
+
+    <div class="section-card" data-section="milk">
+        <img src="https://via.placeholder.com/80.png?text=Milk">
+        <span>ركن الرضعات</span>
+    </div>
+
+    <div class="section-card" data-section="choco">
+        <img src="https://via.placeholder.com/80.png?text=Choco">
+        <span>ركن عشاق الشوكولاتة</span>
+    </div>
+
+    <div class="section-card" data-section="cocktails">
+        <img src="https://via.placeholder.com/80.png?text=Cocktails">
+        <span>ركن الكوكتيلات والميكسات</span>
+    </div>
+
+</div>
+
+<div id="section-page" style="display:none;">
+    <header>
+        <h1 id="section-title"></h1>
+        <a class="back-btn" onclick="goBack()">رجوع</a>
+    </header>
+
+    <div class="products-container" id="products-container"></div>
+</div>
+
+<script>
+const sections = {
+
+    shisha: [
+        {name:"حجر معسل", price:10, ingredients:["معسل"]},
+        {name:"حجر قص", price:15, ingredients:["قص"]},
+        {name:"جميع ميكسات الفواكه", price:70, ingredients:["مزيج فواكه متنوعة","نارجيلة","فحم"]}
+    ],
+
+    juices: [
+        {name:"مانجو", price:45, ingredients:["مانجو طازج"]},
+        {name:"فراولة", price:40, ingredients:["فراولة"]},
+        {name:"جوافة", price:40, ingredients:["جوافة"]},
+        {name:"برتقال", price:40, ingredients:["برتقال"]},
+        {name:"خوخ", price:40, ingredients:["خوخ"]},
+        {name:"مشمش", price:40, ingredients:["مشمش"]},
+        {name:"كانتالوب", price:40, ingredients:["كانتالوب"]},
+        {name:"تين شوكي", price:40, ingredients:["تين شوكي"]},
+        {name:"جزر", price:40, ingredients:["جزر"]},
+        {name:"كيوي", price:40, ingredients:["كيوي"]},
+        {name:"بطيخ", price:40, ingredients:["بطيخ"]},
+        {name:"موز", price:40, ingredients:["موز"]},
+        {name:"بلح باللبن", price:40, ingredients:["بلح","لبن"]},
+        {name:"رمان", price:40, ingredients:["رمان"]},
+        {name:"أفوكادو", price:70, ingredients:["أفوكادو"]},
+        {name:"ليمون", price:30, ingredients:["ليمون"]},
+        {name:"ليمون بالحليب", price:35, ingredients:["ليمون","حليب"]},
+        {name:"ليمون بالنعناع", price:35, ingredients:["ليمون","نعناع"]},
+        {name:"عناب", price:35, ingredients:["عناب"]},
+        {name:"تمر", price:35, ingredients:["تمر"]},
+        {name:"خروب", price:30, ingredients:["خروب"]},
+        {name:"سوبيا", price:40, ingredients:["سوبيا"]}
+    ],
+
+    cold: [
+        {name:"V Cola Classic", price:40, ingredients:["مياه غازية","سكر","كولا"]},
+        {name:"V Cola Zero", price:40, ingredients:["مياه غازية","محلي صناعي","كولا"]},
+        {name:"سبرايت", price:40, ingredients:["مياه غازية","نكهة ليمون"]},
+        {name:"مياه معدنية صغيرة", price:40, ingredients:["مياه معدنية"]},
+        {name:"مياه معدنية كبيرة", price:40, ingredients:["مياه معدنية"]},
+        {name:"كولا عادية", price:40, ingredients:["مياه غازية","كولا","سكر"]},
+        {name:"كولا ليمون نعناع", price:40, ingredients:["مياه غازية","كولا","ليمون","نعناع"]},
+        {name:"كولا جوز هند", price:40, ingredients:["مياه غازية","كولا","جوز هند"]},
+        {name:"كولا فراولة بطيخ", price:40, ingredients:["مياه غازية","كولا","فراولة","بطيخ"]},
+        {name:"كولا أناناس", price:40, ingredients:["مياه غازية","كولا","أناناس"]},
+        {name:"فيروز أناناس", price:40, ingredients:["مياه غازية","أناناس"]},
+        {name:"بريل شعير", price:40, ingredients:["مياه غازية","شعير"]}
+    ],
+
+    hot: [
+        {name:"شاي ساده", price:20, ingredients:["شاي","ماء"]},
+        {name:"شاي ليبتون", price:20, ingredients:["شاي","ماء"]},
+        {name:"شاي أخضر", price:20, ingredients:["شاي أخضر","ماء"]},
+        {name:"شاي براد", price:25, ingredients:["شاي","ماء"]},
+        {name:"شاي بحليب", price:25, ingredients:["شاي","حليب","سكر"]},
+        {name:"شاي بحليب منه فيه ب", price:35, ingredients:["شاي","حليب","مكونات إضافية"]},
+        {name:"قهوة تركي", price:25, ingredients:["قهوة تركية"]},
+        {name:"قهوة فرنساوي", price:40, ingredients:["قهوة","حليب"]},
+        {name:"قهوة بندق", price:40, ingredients:["قهوة","بندق"]},
+        {name:"قهوة كراميل", price:40, ingredients:["قهوة","كراميل"]},
+        {name:"قهوة فانيليا", price:40, ingredients:["قهوة","فانيليا"]},
+        {name:"نسكافيه بالحليب", price:40, ingredients:["نسكافيه","حليب"]},
+        {name:"كابتشينو", price:40, ingredients:["كابتشينو"]},
+        {name:"قرفة ساده", price:40, ingredients:["قرفة"]},
+        {name:"قرفة بالحليب", price:40, ingredients:["قرفة","حليب"]},
+        {name:"زنجبيل ساده بالحليب", price:40, ingredients:["زنجبيل","حليب"]},
+        {name:"كركديه سخن", price:30, ingredients:["كركديه"]},
+        {name:"سحلب بالبوريو", price:50, ingredients:["سحلب","بوريو"]},
+        {name:"ينسون بالحليب", price:25, ingredients:["ينسون","حليب"]},
+        {name:"ينسون بالنعناع", price:25, ingredients:["ينسون","نعناع"]},
+        {name:"ينسون ساده", price:20, ingredients:["ينسون"]},
+        {name:"ينسون بالليمون", price:30, ingredients:["ينسون","ليمون"]},
+        {name:"نعناع", price:20, ingredients:["نعناع"]},
+        {name:"مشروب المناعة", price:50, ingredients:["مكونات طبيعية"]},
+        {name:"هوت شوكليت", price:40, ingredients:["شوكولاتة","حليب"]},
+        {name:"هوت سيدر", price:40, ingredients:["تفاح","بهارات"]},
+        {name:"ليمون سخن", price:30, ingredients:["ليمون","ماء"]}
+    ],
+
+    egyptian: [
+        {name:"أم علي ساده", price:50, ingredients:["حليب","سكر","عجينة"]},
+        {name:"أم علي عسل ومكسرات", price:50, ingredients:["حليب","عسل","مكسرات"]},
+        {name:"كسكسي", price:35, ingredients:["كسكسي"]},
+        {name:"بليلة", price:40, ingredients:["قمح","حليب","سكر"]},
+        {name:"حمص شام", price:40, ingredients:["حمص","بهارات"]},
+        {name:"أرز بلبن", price:35, ingredients:["أرز","حليب","سكر"]},
+        {name:"أرز بلبن بالمكسرات", price:50, ingredients:["أرز","حليب","مكسرات","سكر"]},
+        {name:"أرز بلبن بالآيس كريم", price:55, ingredients:["أرز","حليب","آيس كريم","سكر"]}
+    ],
+
+    milk: [
+        {name:"رضعة فهد", price:45, ingredients:["سوبيا","فانيليا"]},
+        {name:"رضعة الزرافة", price:45, ingredients:["سوبيا","فراولة"]},
+        {name:"رضعة الفيل", price:45, ingredients:["سوبيا","فانيليا","شوكولاتة"]},
+        {name:"رضعة الحوت", price:45, ingredients:["سوبيا","فانيليا","كانتالوب"]},
+        {name:"رضعة الديب", price:45, ingredients:["سوبيا","فانيليا","بطيخ"]},
+        {name:"رضعة الثعلب", price:45, ingredients:["سوبيا","مانجو"]},
+        {name:"رضعة القرد", price:45, ingredients:["فراولة","بطيخ","آيس كريم"]},
+        {name:"لبن العصفور", price:45, ingredients:["سوبيا","فانيليا","موز"]}
+    ],
+
+    choco: [
+        {name:"برويو", price:45, ingredients:["شوكولاتة"]},
+        {name:"أوريو", price:45, ingredients:["شوكولاتة"]},
+        {name:"توينكز", price:45, ingredients:["شوكولاتة"]},
+        {name:"جلاكسي", price:50, ingredients:["شوكولاتة"]},
+        {name:"كيت كات", price:50, ingredients:["شوكولاتة"]},
+        {name:"سنيكرز", price:50, ingredients:["شوكولاتة","فول سوداني"]},
+        {name:"مارس", price:50, ingredients:["شوكولاتة","كراميل"]},
+        {name:"تودو", price:45, ingredients:["شوكولاتة"]},
+        {name:"كابوردي", price:50, ingredients:["شوكولاتة"]},
+        {name:"موكا", price:50, ingredients:["شوكولاتة","قهوة"]},
+        {name:"هوهوز", price:50, ingredients:["شوكولاتة"]},
+        {name:"سوداني شيكولاته", price:50, ingredients:["شوكولاتة","فول سوداني"]}
+    ],
+
+    cocktails: [
+        {name:"فيتامين سي", price:50, ingredients:["برتقال","ليمون","جوافة"]},
+        {name:"موز اسبيشيال", price:50, ingredients:["عصير موز","موز قطع","لبن"]},
+        {name:"فرافيرو", price:50, ingredients:["مانجو","أناناس"]},
+        {name:"مانجو بيتش", price:50, ingredients:["مانجو","خوخ"]},
+        {name:"أورانج بيتش", price:50, ingredients:["برتقال","خوخ"]},
+        {name:"بانانا بيري", price:50, ingredients:["موز","فراولة"]},
+        {name:"كيوي زيست", price:50, ingredients:["كيوي","ليمون"]},
+        {name:"كيوي كرش", price:50, ingredients:["كيوي","برتقال"]},
+        {name:"بن لادن", price:50, ingredients:["كيوي","أناناس"]},
+        {name:"فلوريدا", price:50, ingredients:["فراولة","موز"]},
+        {name:"فياجرا", price:50, ingredients:["بلح","كيوي","لبن","عسل"]},
+        {name:"جامايكا", price:50, ingredients:["خوخ","موز","أناناس"]},
+        {name:"أفريكانوا", price:50, ingredients:["فراولة","جوافة","مانجو","موز","عسل"]},
+        {name:"سوداني", price:50, ingredients:["سوداني","فانيليا","شوكولاتة"]},
+        {name:"كوكتيل نص ضربة", price:50, ingredients:["جميع الفواكه"]},
+        {name:"فروت سلاط", price:60, ingredients:["جميع الفواكه"]},
+        {name:"موز بارايس", price:50, ingredients:["موز","لبن","سكر"]}
+    ]
+
+};
+
+document.querySelectorAll('.section-card').forEach(card=>{
+    card.addEventListener('click', ()=>{
+        const section = card.dataset.section;
+        openSection(section);
+    });
+});
+
+function openSection(sectionName){
+    document.getElementById('main-page').style.display = 'none';
+    document.getElementById('section-page').style.display = 'block';
+    
+    const sectionTitles = {
+        shisha:"ركن الشيش",
+        juices:"ركن العصاير",
+        cold:"ركن الحاجات الساقعة",
+        hot:"ركن السخن",
+        egyptian:"ركن شرقي",
+        milk:"ركن الرضعات",
+        choco:"ركن عشاق الشوكولاتة",
+        cocktails:"ركن الكوكتيلات والميكسات"
+    };
+    document.getElementById('section-title').innerText = sectionTitles[sectionName];
+    
+    const container = document.getElementById('products-container');
+    container.innerHTML = '';
+    
+    sections[sectionName].forEach(product=>{
+        const card = document.createElement('div');
+        card.className = 'product-card';
+        card.innerHTML = `
+            <img src="https://via.placeholder.com/200x120.png?text=${encodeURIComponent(product.name)}" alt="">
+            <div class="product-info">
+                <h3>${product.name}</h3>
+                <p class="price">${product.price} ج</p>
+                <div class="ingredients">⬇ المكونات</div>
+                <div class="ingredients-list">${product.ingredients.join('<br>')}</div>
+            </div>
+        `;
+        container.appendChild(card);
+    });
+}
+
+document.getElementById('products-container').addEventListener('click', e=>{
+    if(e.target.classList.contains('ingredients')){
+        const list = e.target.nextElementSibling;
+        list.classList.toggle('show');
+        e.stopPropagation();
+    }
+});
+
+function goBack(){
+    document.getElementById('section-page').style.display = 'none';
+    document.getElementById('main-page').style.display = 'flex';
+}
+</script>
+</body>
+</html>
